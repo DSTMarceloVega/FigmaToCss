@@ -1,0 +1,119 @@
+<section class="page-stack">
+  <header class="page-block">
+    <div class="eyebrow">Paginas de estilo</div>
+    <div class="section-heading">
+      <h1>Foundations, componentes y layouts derivados de Figma</h1>
+      <p>
+        Las paginas de estilo sirven como puente entre el archivo de diseno y el codigo. No son una
+        galeria decorativa: son la base para refactorizar y para construir nuevas paginas sin CSS
+        improvisado.
+      </p>
+    </div>
+  </header>
+
+  <section class="two-column">
+    <article class="page-block">
+      <div class="section-heading">
+        <span class="eyebrow">01 Foundations</span>
+        <h2>Tokens convertidos a variables CSS</h2>
+      </div>
+
+      <div class="token-grid">
+        @for (token of colorTokens; track token.varName) {
+          <div class="token-card">
+            <div class="token-card__sample" [style.background]="token.sample"></div>
+            <strong>{{ token.label }}</strong>
+            <code>{{ token.varName }}</code>
+            <span>{{ token.usage }}</span>
+          </div>
+        }
+      </div>
+    </article>
+
+    <article class="page-block">
+      <div class="section-heading">
+        <span class="eyebrow">Mapeo Figma</span>
+        <h2>Ejemplo de traduccion de estilos</h2>
+        <p>
+          El mapeo debe ser estable y entendible por diseno y frontend. El nombre final responde al
+          rol visual, no al frame donde se encontro.
+        </p>
+      </div>
+
+      <pre class="snippet"><code>{{ mappingSnippet }}</code></pre>
+    </article>
+  </section>
+
+  <section class="two-column">
+    <article class="page-block">
+      <div class="section-heading">
+        <span class="eyebrow">02 Typography</span>
+        <h2>Escala corta y predecible</h2>
+      </div>
+
+      <div class="scale-list">
+        @for (item of typeScale; track item.label) {
+          <div class="scale-row">
+            <strong>{{ item.label }}</strong>
+            <code>{{ item.value }}</code>
+            <span>{{ item.usage }}</span>
+          </div>
+        }
+      </div>
+    </article>
+
+    <article class="page-block">
+      <div class="section-heading">
+        <span class="eyebrow">03 Spacing</span>
+        <h2>Separacion basada en una escala compacta</h2>
+      </div>
+
+      <div class="scale-list">
+        @for (item of spacingScale; track item.label) {
+          <div class="scale-row">
+            <strong>Space {{ item.label }}</strong>
+            <code>{{ item.value }}</code>
+            <span>{{ item.usage }}</span>
+          </div>
+        }
+      </div>
+    </article>
+  </section>
+
+  <section class="two-column">
+    <article class="page-block">
+      <div class="section-heading">
+        <span class="eyebrow">04 Components</span>
+        <h2>Ejemplo de modulo reusable</h2>
+        <p>
+          Un modulo de pagina debe armarse con piezas del sistema para que la refactorizacion sea
+          incremental y no requiera reescribir el layout completo.
+        </p>
+      </div>
+
+      <div class="component-preview">
+        <span class="eyebrow">Hero module</span>
+        <h3>Panel listo para nuevas paginas</h3>
+        <p>
+          Este bloque usa page-block, section-heading, eyebrow y action-row como piezas comunes. La
+          misma combinacion puede alimentar una portada, una seccion de onboarding o una promo
+          interna.
+        </p>
+
+        <div class="action-row">
+          <a class="btn-primary">Principal</a>
+          <a class="btn-secondary">Secundaria</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="page-block">
+      <div class="section-heading">
+        <span class="eyebrow">Codigo</span>
+        <h2>Composicion minima para una pagina nueva</h2>
+      </div>
+
+      <pre class="snippet"><code>{{ componentSnippet }}</code></pre>
+    </article>
+  </section>
+</section>

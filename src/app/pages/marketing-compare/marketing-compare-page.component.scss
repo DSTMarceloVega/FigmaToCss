@@ -1,0 +1,112 @@
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--figma-space-5);
+}
+
+.compare-card {
+  align-content: start;
+}
+
+.compare-header {
+  display: grid;
+  gap: var(--figma-space-2);
+}
+
+.issue-item {
+  padding: 1rem 1.1rem;
+  border-left: 4px solid var(--figma-color-warning);
+  border-radius: var(--figma-radius-md);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.marketing-original,
+.marketing-refined {
+  display: grid;
+  gap: var(--figma-space-4);
+}
+
+.marketing-original__hero {
+  display: grid;
+  gap: 1rem;
+  padding: 2.6rem 2.3rem;
+  border-radius: 1.8rem;
+  background:
+    linear-gradient(135deg, #ffe1ba 0%, #fff4e3 62%),
+    linear-gradient(180deg, #fff, #fef8ef);
+  box-shadow: 0 14px 30px rgba(72, 43, 7, 0.1);
+}
+
+.marketing-original__pill {
+  justify-self: start;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(157, 93, 24, 0.12);
+  color: #945717;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.marketing-original h3,
+.marketing-refined h3 {
+  font-size: clamp(2rem, 1.5rem + 1vw, 3rem);
+}
+
+.marketing-original__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.marketing-original__actions a {
+  padding: 0.85rem 1.15rem;
+  border-radius: 999px;
+  background: #0f7a74;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.marketing-original__features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.marketing-original__features article {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 25px rgba(29, 27, 25, 0.08);
+}
+
+.marketing-refined__hero {
+  display: grid;
+  gap: var(--figma-space-5);
+  padding: var(--figma-space-6);
+  border-radius: var(--figma-radius-xl);
+  background:
+    radial-gradient(circle at top right, rgba(255, 217, 160, 0.58), transparent 35%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(240, 226, 211, 0.9));
+  box-shadow: var(--figma-shadow-card);
+}
+
+.marketing-refined__features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--figma-space-4);
+}
+
+.marketing-refined__features h4 {
+  font-size: var(--figma-step-1);
+}
+
+@media (max-width: 1120px) {
+  .compare-grid,
+  .marketing-original__features,
+  .marketing-refined__features {
+    grid-template-columns: 1fr;
+  }
+}

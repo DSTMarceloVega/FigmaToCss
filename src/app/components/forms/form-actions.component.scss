@@ -1,0 +1,59 @@
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--figma-space-3);
+}
+
+.form-actions-host--end .form-actions {
+  justify-content: flex-end;
+}
+
+.form-actions-host--between .form-actions {
+  justify-content: space-between;
+}
+
+.form-actions [form-action-primary],
+.form-actions [form-action-secondary] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.9rem 1.25rem;
+  border-radius: var(--figma-radius-pill);
+  font-weight: 700;
+  font: inherit;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.form-actions [form-action-primary] {
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--figma-color-accent), var(--figma-color-accent-strong));
+  color: #fff9f0;
+  box-shadow: 0 14px 30px rgba(3, 77, 73, 0.24);
+}
+
+.form-actions [form-action-secondary] {
+  border: 1px solid rgba(29, 27, 25, 0.12);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--figma-color-ink);
+}
+
+.form-actions [form-action-primary]:hover,
+.form-actions [form-action-secondary]:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 720px) {
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-actions [form-action-primary],
+  .form-actions [form-action-secondary] {
+    width: 100%;
+  }
+}

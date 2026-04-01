@@ -1,0 +1,133 @@
+:host {
+  display: block;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.shell__rail {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--figma-space-5);
+  min-height: 100vh;
+  padding: var(--figma-space-6);
+  border-right: 1px solid rgba(29, 27, 25, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 250, 244, 0.92), rgba(240, 226, 211, 0.88)),
+    linear-gradient(135deg, rgba(255, 217, 160, 0.2), transparent);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: grid;
+  gap: 0.3rem;
+  padding: var(--figma-space-4);
+  border-radius: var(--figma-radius-lg);
+  background: rgba(255, 255, 255, 0.56);
+  box-shadow: var(--figma-shadow-soft);
+}
+
+.brand strong {
+  font-family: var(--figma-font-display);
+  font-size: var(--figma-step-2);
+}
+
+.brand__kicker {
+  color: var(--figma-color-accent);
+  font-size: var(--figma-step--1);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rail-copy,
+.rail-note p,
+.nav__helper {
+  color: var(--figma-color-muted);
+}
+
+.nav {
+  display: grid;
+  gap: var(--figma-space-3);
+}
+
+.nav__item {
+  display: grid;
+  gap: 0.25rem;
+  padding: var(--figma-space-4);
+  border: 1px solid rgba(29, 27, 25, 0.08);
+  border-radius: var(--figma-radius-lg);
+  background: rgba(255, 255, 255, 0.42);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.nav__item:hover {
+  transform: translateX(2px);
+  border-color: rgba(11, 110, 105, 0.24);
+}
+
+.nav__item--active {
+  background: rgba(11, 110, 105, 0.1);
+  border-color: rgba(11, 110, 105, 0.24);
+}
+
+.nav__label {
+  font-weight: 800;
+}
+
+.rail-note {
+  display: grid;
+  gap: var(--figma-space-3);
+  padding: var(--figma-space-4);
+  border-radius: var(--figma-radius-lg);
+  border: 1px dashed rgba(11, 110, 105, 0.28);
+  background: rgba(255, 250, 244, 0.7);
+}
+
+.shell__content {
+  width: 100%;
+  padding: var(--figma-space-6);
+}
+
+@media (max-width: 960px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .shell__rail {
+    position: static;
+    min-height: auto;
+    border-right: 0;
+    border-bottom: 1px solid rgba(29, 27, 25, 0.08);
+    padding: var(--figma-space-5);
+  }
+
+  .shell__content {
+    padding: var(--figma-space-4);
+  }
+}
+
+@media (max-width: 720px) {
+  .shell__rail {
+    gap: var(--figma-space-4);
+    padding: var(--figma-space-4);
+  }
+
+  .brand,
+  .nav__item,
+  .rail-note {
+    padding: var(--figma-space-3);
+  }
+
+  .shell__content {
+    padding: var(--figma-space-3);
+  }
+}

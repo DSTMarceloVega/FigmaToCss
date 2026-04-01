@@ -1,0 +1,9 @@
+<label class="form-field__shell" [attr.for]="controlId">
+  <span class="form-field__label">{{ label() }}</span>
+  <span class="form-field__content">
+    <ng-content select="[form-field-control]" />
+  </span>
+  @if (message()) {
+    <small class="form-field__hint" [attr.id]="hintId">{{ message() }}</small>
+  }
+</label>

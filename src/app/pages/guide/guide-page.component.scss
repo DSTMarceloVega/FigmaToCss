@@ -1,0 +1,32 @@
+.guide-sections {
+  gap: var(--figma-space-5);
+}
+
+.guide-card {
+  display: grid;
+  gap: var(--figma-space-3);
+  padding: var(--figma-space-4);
+  border-radius: var(--figma-radius-lg);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(29, 27, 25, 0.08);
+}
+
+.guide-card h3 {
+  font-size: var(--figma-step-1);
+}
+
+.guide-card li,
+.do-item,
+.avoid-item {
+  padding: 0.9rem 1rem;
+  border-radius: var(--figma-radius-md);
+  background: rgba(255, 250, 244, 0.88);
+}
+
+.do-item {
+  border-left: 4px solid var(--figma-color-success);
+}
+
+.avoid-item {
+  border-left: 4px solid var(--figma-color-warning);
+}

@@ -1,0 +1,52 @@
+:root {
+  color-scheme: light;
+
+  --figma-color-bg: #f4efe8;
+  --figma-color-surface: #fffaf4;
+  --figma-color-surface-strong: #f0e2d3;
+  --figma-color-ink: #1d1b19;
+  --figma-color-muted: #60574e;
+  --figma-color-line: rgba(29, 27, 25, 0.12);
+  --figma-color-accent: #0b6e69;
+  --figma-color-accent-strong: #034d49;
+  --figma-color-accent-soft: rgba(11, 110, 105, 0.12);
+  --figma-color-warning: #b86b27;
+  --figma-color-success: #2f7a41;
+  --figma-color-danger: #a34343;
+  --figma-color-highlight: #ffd9a0;
+
+  --figma-font-display: 'Bahnschrift', 'Trebuchet MS', sans-serif;
+  --figma-font-body: 'Aptos', 'Segoe UI', sans-serif;
+  --figma-font-mono: 'Cascadia Code', 'Consolas', monospace;
+
+  --figma-space-1: 0.25rem;
+  --figma-space-2: 0.5rem;
+  --figma-space-3: 0.75rem;
+  --figma-space-4: 1rem;
+  --figma-space-5: 1.5rem;
+  --figma-space-6: 2rem;
+  --figma-space-7: 3rem;
+  --figma-space-8: 4rem;
+  --figma-space-9: 6rem;
+
+  --figma-radius-sm: 0.75rem;
+  --figma-radius-md: 1rem;
+  --figma-radius-lg: 1.5rem;
+  --figma-radius-xl: 2rem;
+  --figma-radius-pill: 999px;
+
+  --figma-shadow-soft: 0 18px 40px rgba(55, 34, 7, 0.08);
+  --figma-shadow-card: 0 24px 60px rgba(34, 24, 14, 0.12);
+  --figma-shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+  --figma-container: min(1120px, calc(100vw - 2rem));
+  --figma-reading: min(780px, calc(100vw - 2rem));
+
+  --figma-step--1: clamp(0.85rem, 0.82rem + 0.1vw, 0.95rem);
+  --figma-step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --figma-step-1: clamp(1.15rem, 1.06rem + 0.35vw, 1.35rem);
+  --figma-step-2: clamp(1.4rem, 1.18rem + 0.7vw, 1.8rem);
+  --figma-step-3: clamp(1.8rem, 1.4rem + 1vw, 2.4rem);
+  --figma-step-4: clamp(2.4rem, 1.9rem + 1.5vw, 3.4rem);
+  --figma-step-5: clamp(3.2rem, 2.3rem + 2.8vw, 5rem);
+}

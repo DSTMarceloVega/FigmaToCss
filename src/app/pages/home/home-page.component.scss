@@ -1,0 +1,33 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto -8% -30% auto;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(11, 110, 105, 0.2), transparent 65%);
+  pointer-events: none;
+}
+
+.hero__content {
+  display: grid;
+  gap: var(--figma-space-6);
+}
+
+.hero h1 {
+  font-size: var(--figma-step-5);
+  max-width: 12ch;
+}
+
+.flow-step,
+.deliverable {
+  padding: var(--figma-space-4);
+  border-radius: var(--figma-radius-md);
+  border: 1px solid rgba(29, 27, 25, 0.08);
+  background: rgba(255, 255, 255, 0.58);
+}

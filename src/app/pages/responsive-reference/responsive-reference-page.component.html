@@ -1,0 +1,610 @@
+<section class="page-stack">
+  <header class="page-block">
+    <div class="eyebrow">Responsive reference</div>
+    <div class="section-heading">
+      <h1>Referencia visual interactiva para desktop, tablet y mobile</h1>
+      <p>
+        El selector cambia el breakpoint activo y cada preview usa markup real con los mismos
+        patrones y subcomponentes del sistema para mostrar el comportamiento esperado.
+      </p>
+    </div>
+  </header>
+
+  <section class="three-column breakpoint-grid">
+    @for (item of breakpoints; track item.id) {
+      <article class="info-card breakpoint-card" [class.breakpoint-card--active]="isBreakpointHighlighted(item.id)">
+        <span class="tag">{{ item.label }}</span>
+        <h2>{{ item.range }}</h2>
+        <p>{{ item.intent }}</p>
+        <ul class="list-reset list-stack compact-list">
+          @for (note of item.notes; track note) {
+            <li>{{ note }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </section>
+
+  <section class="page-block responsive-toolbar">
+    <div class="section-heading">
+      <span class="eyebrow">Selector</span>
+      @if (viewMode() === 'single') {
+        <h2>Breakpoint activo: {{ activeBreakpoint().label }}</h2>
+        <p>Usa este control para inspeccionar el mismo patron en un ancho de referencia a la vez.</p>
+      } @else {
+        <h2>Comparando {{ compareBreakpoints()[0].label }} vs {{ compareBreakpoints()[1].label }}</h2>
+        <p>Selecciona dos breakpoints para ver el mismo patron lado a lado dentro de la misma vista.</p>
+      }
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="View mode selector">
+      <button
+        type="button"
+        class="mode-switch__button"
+        [class.mode-switch__button--active]="viewMode() === 'single'"
+        (click)="setViewMode('single')"
+      >
+        Single
+      </button>
+      <button
+        type="button"
+        class="mode-switch__button"
+        [class.mode-switch__button--active]="viewMode() === 'compare'"
+        (click)="setViewMode('compare')"
+      >
+        Compare
+      </button>
+    </div>
+
+    @if (viewMode() === 'single') {
+      <div class="breakpoint-switch" role="tablist" aria-label="Breakpoint selector">
+        @for (item of breakpoints; track item.id) {
+          <button
+            type="button"
+            class="breakpoint-switch__button"
+            [class.breakpoint-switch__button--active]="selectedBreakpoint() === item.id"
+            (click)="selectBreakpoint(item.id)"
+          >
+            <strong>{{ item.label }}</strong>
+            <span>{{ item.range }}</span>
+          </button>
+        }
+      </div>
+    } @else {
+      <div class="compare-config">
+        <section class="compare-config__group">
+          <span class="tag">Panel A</span>
+          <div class="breakpoint-switch" role="tablist" aria-label="Primary compare selector">
+            @for (item of breakpoints; track item.id) {
+              <button
+                type="button"
+                class="breakpoint-switch__button"
+                [class.breakpoint-switch__button--active]="primaryCompareBreakpoint() === item.id"
+                (click)="selectPrimaryCompareBreakpoint(item.id)"
+              >
+                <strong>{{ item.label }}</strong>
+                <span>{{ item.range }}</span>
+              </button>
+            }
+          </div>
+        </section>
+
+        <section class="compare-config__group">
+          <span class="tag">Panel B</span>
+          <div class="breakpoint-switch" role="tablist" aria-label="Secondary compare selector">
+            @for (item of breakpoints; track item.id) {
+              <button
+                type="button"
+                class="breakpoint-switch__button"
+                [class.breakpoint-switch__button--active]="secondaryCompareBreakpoint() === item.id"
+                (click)="selectSecondaryCompareBreakpoint(item.id)"
+              >
+                <strong>{{ item.label }}</strong>
+                <span>{{ item.range }}</span>
+              </button>
+            }
+          </div>
+        </section>
+      </div>
+    }
+
+    <section class="pattern-filter">
+      <div class="pattern-filter__header">
+        <span class="eyebrow">Patron</span>
+        @if (selectedPattern() === 'all') {
+          <h3>Mostrando todos los patrones del sistema</h3>
+          <p>Usa este filtro para dejar un solo caso fijo y aprovechar toda la pantalla en la comparacion.</p>
+        } @else {
+          <h3>Patron fijo: {{ activePatternOption().label }}</h3>
+          <p>{{ activePatternOption().detail }}</p>
+        }
+      </div>
+
+      <div class="pattern-switch" role="tablist" aria-label="Pattern selector">
+        @for (item of patternOptions; track item.id) {
+          <button
+            type="button"
+            class="pattern-switch__button"
+            [class.pattern-switch__button--active]="selectedPattern() === item.id"
+            (click)="selectPattern(item.id)"
+          >
+            <strong>{{ item.label }}</strong>
+            <span>{{ item.detail }}</span>
+          </button>
+        }
+      </div>
+    </section>
+  </section>
+
+  <section class="page-stack pattern-stack" [class.pattern-stack--focused]="selectedPattern() !== 'all'">
+    @for (pattern of visiblePatterns(); track pattern.kind) {
+      <article class="page-block" [class.page-block--pattern-focus]="selectedPattern() !== 'all'">
+        <div class="section-heading">
+          <span class="eyebrow">Pattern</span>
+          <h2>{{ pattern.title }}</h2>
+          <p>{{ pattern.description }}</p>
+        </div>
+
+        @if (viewMode() === 'single') {
+          <article class="showcase-card showcase-card--interactive">
+            <header class="showcase-card__header">
+              <span class="tag">{{ activeBreakpoint().label }}</span>
+              <strong>{{ pattern.previews[selectedBreakpoint()].title }}</strong>
+              <p>{{ pattern.previews[selectedBreakpoint()].body }}</p>
+            </header>
+
+            <div
+              class="device-frame"
+              [class.device-frame--desktop]="selectedBreakpoint() === 'desktop'"
+              [class.device-frame--tablet]="selectedBreakpoint() === 'tablet'"
+              [class.device-frame--mobile]="selectedBreakpoint() === 'mobile'"
+            >
+              <div
+                class="responsive-sim"
+                [class.responsive-sim--desktop]="selectedBreakpoint() === 'desktop'"
+                [class.responsive-sim--tablet]="selectedBreakpoint() === 'tablet'"
+                [class.responsive-sim--mobile]="selectedBreakpoint() === 'mobile'"
+              >
+                @switch (pattern.kind) {
+                  @case ('shell') {
+                    <div class="reference-shell">
+                      <aside class="reference-shell__rail">
+                        <div class="reference-brand">
+                          <span class="eyebrow">Workspace</span>
+                          <strong>Design ops hub</strong>
+                        </div>
+
+                        <nav class="reference-nav">
+                          <a class="reference-nav__item reference-nav__item--active">Overview</a>
+                          <a class="reference-nav__item">Patterns</a>
+                          <a class="reference-nav__item">Reviews</a>
+                        </nav>
+                      </aside>
+
+                      <div class="reference-shell__content">
+                        <section class="page-block reference-shell__hero">
+                          <div class="section-heading">
+                            <span class="eyebrow">Layout</span>
+                            <h2>Operations pulse and delivery board</h2>
+                            <p>La jerarquia principal se mantiene estable mientras el rail se reordena por breakpoint.</p>
+                          </div>
+                        </section>
+
+                        <div class="three-column reference-grid-cards">
+                          @for (metric of sampleMetrics; track metric) {
+                            <article class="info-card">
+                              <span class="tag">Card</span>
+                              <h3>{{ metric }}</h3>
+                              <p>Patron reusable dentro del contenido principal.</p>
+                            </article>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  }
+                  @case ('grid') {
+                    <div class="three-column reference-grid-cards">
+                      @for (metric of ['Launch', 'Insights', 'Retention', 'Ops', 'Research', 'QA']; track metric) {
+                        <article class="info-card">
+                          <span class="tag">Card</span>
+                          <h3>{{ metric }}</h3>
+                          <p>El grid usa la misma base de cards y solo cambia el colapso entre breakpoints.</p>
+                        </article>
+                      }
+                    </div>
+                  }
+                  @case ('actions') {
+                    <section class="page-block reference-action-panel">
+                      <div class="section-heading">
+                        <span class="eyebrow">Actions</span>
+                        <h2>Primary and secondary actions</h2>
+                        <p>Las acciones mantienen prioridad visual sin perder capacidad tactil.</p>
+                      </div>
+
+                      <div class="action-row">
+                        <a class="btn-primary">Publish update</a>
+                        <a class="btn-secondary">Save draft</a>
+                        <a class="btn-secondary">Assign review</a>
+                      </div>
+                    </section>
+                  }
+                  @case ('form-grid') {
+                    <section class="page-block reference-form-panel">
+                      <div class="section-heading">
+                        <span class="eyebrow">Form grid</span>
+                        <h2>Reusable capture pattern</h2>
+                      </div>
+
+                      <app-form-grid [columns]="3">
+                        <app-form-field label="Name" hint="Validated field.">
+                          <input form-field-control type="text" value="Maria Vega" />
+                        </app-form-field>
+
+                        <app-form-field label="Company" hint="Base field.">
+                          <input form-field-control type="text" value="Northwind Labs" />
+                        </app-form-field>
+
+                        <app-form-field label="Seats" hint="Compact numeric field.">
+                          <input form-field-control type="number" value="24" />
+                        </app-form-field>
+
+                        <app-form-field label="Email" hint="Wide field for longer content." wide>
+                          <input form-field-control type="email" value="maria@northwind.io" />
+                        </app-form-field>
+                      </app-form-grid>
+                    </section>
+                  }
+                  @case ('form-layout') {
+                    <app-form-page-layout
+                      eyebrow="Client onboarding"
+                      title="Create account for advisory access"
+                      description="Mismo layout real usado por el sistema de formularios."
+                      [currentStep]="2"
+                      [totalSteps]="4"
+                      summaryTitle="Resumen"
+                    >
+                      <div form-page-main>
+                        <app-form-section
+                          eyebrow="Company profile"
+                          title="Primary account information"
+                          description="Campos y acciones reales del sistema."
+                          appearance="highlighted"
+                        >
+                          <app-form-grid>
+                            <app-form-field label="Name" hint="Validated field.">
+                              <input form-field-control type="text" value="Maria Vega" />
+                            </app-form-field>
+
+                            <app-form-field label="Company" hint="Base field.">
+                              <input form-field-control type="text" value="Northwind Labs" />
+                            </app-form-field>
+
+                            <app-form-field label="Email" hint="Wide field." wide>
+                              <input form-field-control type="email" value="maria@northwind.io" />
+                            </app-form-field>
+                          </app-form-grid>
+
+                          <app-form-actions>
+                            <button type="button" form-action-primary>Create account</button>
+                            <button type="button" form-action-secondary>Save draft</button>
+                          </app-form-actions>
+                        </app-form-section>
+                      </div>
+
+                      <div form-page-sidebar>
+                        <p>Resumen lateral o ayuda contextual del paso actual.</p>
+                        <ul class="list-reset list-stack summary-list">
+                          @for (item of summaryItems; track item) {
+                            <li>{{ item }}</li>
+                          }
+                        </ul>
+                      </div>
+                    </app-form-page-layout>
+                  }
+                }
+              </div>
+            </div>
+          </article>
+        } @else {
+          <div class="compare-showcase" [class.compare-showcase--focus]="selectedPattern() !== 'all'">
+            <article class="showcase-card showcase-card--interactive">
+              <header class="showcase-card__header">
+                <span class="tag">{{ compareBreakpoints()[0].label }}</span>
+                <strong>{{ pattern.previews[compareBreakpoints()[0].id].title }}</strong>
+                <p>{{ pattern.previews[compareBreakpoints()[0].id].body }}</p>
+              </header>
+
+              <div
+                class="device-frame"
+                [class.device-frame--desktop]="compareBreakpoints()[0].id === 'desktop'"
+                [class.device-frame--tablet]="compareBreakpoints()[0].id === 'tablet'"
+                [class.device-frame--mobile]="compareBreakpoints()[0].id === 'mobile'"
+              >
+                <div
+                  class="responsive-sim"
+                  [class.responsive-sim--desktop]="compareBreakpoints()[0].id === 'desktop'"
+                  [class.responsive-sim--tablet]="compareBreakpoints()[0].id === 'tablet'"
+                  [class.responsive-sim--mobile]="compareBreakpoints()[0].id === 'mobile'"
+                >
+                  @switch (pattern.kind) {
+                    @case ('shell') {
+                      <div class="reference-shell">
+                        <aside class="reference-shell__rail">
+                          <div class="reference-brand">
+                            <span class="eyebrow">Workspace</span>
+                            <strong>Design ops hub</strong>
+                          </div>
+                          <nav class="reference-nav">
+                            <a class="reference-nav__item reference-nav__item--active">Overview</a>
+                            <a class="reference-nav__item">Patterns</a>
+                            <a class="reference-nav__item">Reviews</a>
+                          </nav>
+                        </aside>
+                        <div class="reference-shell__content">
+                          <section class="page-block reference-shell__hero">
+                            <div class="section-heading">
+                              <span class="eyebrow">Layout</span>
+                              <h2>Operations pulse and delivery board</h2>
+                              <p>La jerarquia principal se mantiene estable mientras el rail se reordena por breakpoint.</p>
+                            </div>
+                          </section>
+                          <div class="three-column reference-grid-cards">
+                            @for (metric of sampleMetrics; track metric) {
+                              <article class="info-card">
+                                <span class="tag">Card</span>
+                                <h3>{{ metric }}</h3>
+                                <p>Patron reusable dentro del contenido principal.</p>
+                              </article>
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    }
+                    @case ('grid') {
+                      <div class="three-column reference-grid-cards">
+                        @for (metric of ['Launch', 'Insights', 'Retention', 'Ops', 'Research', 'QA']; track metric) {
+                          <article class="info-card">
+                            <span class="tag">Card</span>
+                            <h3>{{ metric }}</h3>
+                            <p>El grid usa la misma base de cards y solo cambia el colapso entre breakpoints.</p>
+                          </article>
+                        }
+                      </div>
+                    }
+                    @case ('actions') {
+                      <section class="page-block reference-action-panel">
+                        <div class="section-heading">
+                          <span class="eyebrow">Actions</span>
+                          <h2>Primary and secondary actions</h2>
+                          <p>Las acciones mantienen prioridad visual sin perder capacidad tactil.</p>
+                        </div>
+                        <div class="action-row">
+                          <a class="btn-primary">Publish update</a>
+                          <a class="btn-secondary">Save draft</a>
+                          <a class="btn-secondary">Assign review</a>
+                        </div>
+                      </section>
+                    }
+                    @case ('form-grid') {
+                      <section class="page-block reference-form-panel">
+                        <div class="section-heading">
+                          <span class="eyebrow">Form grid</span>
+                          <h2>Reusable capture pattern</h2>
+                        </div>
+                        <app-form-grid [columns]="3">
+                          <app-form-field label="Name" hint="Validated field.">
+                            <input form-field-control type="text" value="Maria Vega" />
+                          </app-form-field>
+                          <app-form-field label="Company" hint="Base field.">
+                            <input form-field-control type="text" value="Northwind Labs" />
+                          </app-form-field>
+                          <app-form-field label="Seats" hint="Compact numeric field.">
+                            <input form-field-control type="number" value="24" />
+                          </app-form-field>
+                          <app-form-field label="Email" hint="Wide field for longer content." wide>
+                            <input form-field-control type="email" value="maria@northwind.io" />
+                          </app-form-field>
+                        </app-form-grid>
+                      </section>
+                    }
+                    @case ('form-layout') {
+                      <app-form-page-layout
+                        eyebrow="Client onboarding"
+                        title="Create account for advisory access"
+                        description="Mismo layout real usado por el sistema de formularios."
+                        [currentStep]="2"
+                        [totalSteps]="4"
+                        summaryTitle="Resumen"
+                      >
+                        <div form-page-main>
+                          <app-form-section
+                            eyebrow="Company profile"
+                            title="Primary account information"
+                            description="Campos y acciones reales del sistema."
+                            appearance="highlighted"
+                          >
+                            <app-form-grid>
+                              <app-form-field label="Name" hint="Validated field.">
+                                <input form-field-control type="text" value="Maria Vega" />
+                              </app-form-field>
+                              <app-form-field label="Company" hint="Base field.">
+                                <input form-field-control type="text" value="Northwind Labs" />
+                              </app-form-field>
+                              <app-form-field label="Email" hint="Wide field." wide>
+                                <input form-field-control type="email" value="maria@northwind.io" />
+                              </app-form-field>
+                            </app-form-grid>
+                            <app-form-actions>
+                              <button type="button" form-action-primary>Create account</button>
+                              <button type="button" form-action-secondary>Save draft</button>
+                            </app-form-actions>
+                          </app-form-section>
+                        </div>
+                        <div form-page-sidebar>
+                          <p>Resumen lateral o ayuda contextual del paso actual.</p>
+                          <ul class="list-reset list-stack summary-list">
+                            @for (item of summaryItems; track item) {
+                              <li>{{ item }}</li>
+                            }
+                          </ul>
+                        </div>
+                      </app-form-page-layout>
+                    }
+                  }
+                </div>
+              </div>
+            </article>
+
+            <article class="showcase-card showcase-card--interactive">
+              <header class="showcase-card__header">
+                <span class="tag">{{ compareBreakpoints()[1].label }}</span>
+                <strong>{{ pattern.previews[compareBreakpoints()[1].id].title }}</strong>
+                <p>{{ pattern.previews[compareBreakpoints()[1].id].body }}</p>
+              </header>
+
+              <div
+                class="device-frame"
+                [class.device-frame--desktop]="compareBreakpoints()[1].id === 'desktop'"
+                [class.device-frame--tablet]="compareBreakpoints()[1].id === 'tablet'"
+                [class.device-frame--mobile]="compareBreakpoints()[1].id === 'mobile'"
+              >
+                <div
+                  class="responsive-sim"
+                  [class.responsive-sim--desktop]="compareBreakpoints()[1].id === 'desktop'"
+                  [class.responsive-sim--tablet]="compareBreakpoints()[1].id === 'tablet'"
+                  [class.responsive-sim--mobile]="compareBreakpoints()[1].id === 'mobile'"
+                >
+                  @switch (pattern.kind) {
+                    @case ('shell') {
+                      <div class="reference-shell">
+                        <aside class="reference-shell__rail">
+                          <div class="reference-brand">
+                            <span class="eyebrow">Workspace</span>
+                            <strong>Design ops hub</strong>
+                          </div>
+                          <nav class="reference-nav">
+                            <a class="reference-nav__item reference-nav__item--active">Overview</a>
+                            <a class="reference-nav__item">Patterns</a>
+                            <a class="reference-nav__item">Reviews</a>
+                          </nav>
+                        </aside>
+                        <div class="reference-shell__content">
+                          <section class="page-block reference-shell__hero">
+                            <div class="section-heading">
+                              <span class="eyebrow">Layout</span>
+                              <h2>Operations pulse and delivery board</h2>
+                              <p>La jerarquia principal se mantiene estable mientras el rail se reordena por breakpoint.</p>
+                            </div>
+                          </section>
+                          <div class="three-column reference-grid-cards">
+                            @for (metric of sampleMetrics; track metric) {
+                              <article class="info-card">
+                                <span class="tag">Card</span>
+                                <h3>{{ metric }}</h3>
+                                <p>Patron reusable dentro del contenido principal.</p>
+                              </article>
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    }
+                    @case ('grid') {
+                      <div class="three-column reference-grid-cards">
+                        @for (metric of ['Launch', 'Insights', 'Retention', 'Ops', 'Research', 'QA']; track metric) {
+                          <article class="info-card">
+                            <span class="tag">Card</span>
+                            <h3>{{ metric }}</h3>
+                            <p>El grid usa la misma base de cards y solo cambia el colapso entre breakpoints.</p>
+                          </article>
+                        }
+                      </div>
+                    }
+                    @case ('actions') {
+                      <section class="page-block reference-action-panel">
+                        <div class="section-heading">
+                          <span class="eyebrow">Actions</span>
+                          <h2>Primary and secondary actions</h2>
+                          <p>Las acciones mantienen prioridad visual sin perder capacidad tactil.</p>
+                        </div>
+                        <div class="action-row">
+                          <a class="btn-primary">Publish update</a>
+                          <a class="btn-secondary">Save draft</a>
+                          <a class="btn-secondary">Assign review</a>
+                        </div>
+                      </section>
+                    }
+                    @case ('form-grid') {
+                      <section class="page-block reference-form-panel">
+                        <div class="section-heading">
+                          <span class="eyebrow">Form grid</span>
+                          <h2>Reusable capture pattern</h2>
+                        </div>
+                        <app-form-grid [columns]="3">
+                          <app-form-field label="Name" hint="Validated field.">
+                            <input form-field-control type="text" value="Maria Vega" />
+                          </app-form-field>
+                          <app-form-field label="Company" hint="Base field.">
+                            <input form-field-control type="text" value="Northwind Labs" />
+                          </app-form-field>
+                          <app-form-field label="Seats" hint="Compact numeric field.">
+                            <input form-field-control type="number" value="24" />
+                          </app-form-field>
+                          <app-form-field label="Email" hint="Wide field for longer content." wide>
+                            <input form-field-control type="email" value="maria@northwind.io" />
+                          </app-form-field>
+                        </app-form-grid>
+                      </section>
+                    }
+                    @case ('form-layout') {
+                      <app-form-page-layout
+                        eyebrow="Client onboarding"
+                        title="Create account for advisory access"
+                        description="Mismo layout real usado por el sistema de formularios."
+                        [currentStep]="2"
+                        [totalSteps]="4"
+                        summaryTitle="Resumen"
+                      >
+                        <div form-page-main>
+                          <app-form-section
+                            eyebrow="Company profile"
+                            title="Primary account information"
+                            description="Campos y acciones reales del sistema."
+                            appearance="highlighted"
+                          >
+                            <app-form-grid>
+                              <app-form-field label="Name" hint="Validated field.">
+                                <input form-field-control type="text" value="Maria Vega" />
+                              </app-form-field>
+                              <app-form-field label="Company" hint="Base field.">
+                                <input form-field-control type="text" value="Northwind Labs" />
+                              </app-form-field>
+                              <app-form-field label="Email" hint="Wide field." wide>
+                                <input form-field-control type="email" value="maria@northwind.io" />
+                              </app-form-field>
+                            </app-form-grid>
+                            <app-form-actions>
+                              <button type="button" form-action-primary>Create account</button>
+                              <button type="button" form-action-secondary>Save draft</button>
+                            </app-form-actions>
+                          </app-form-section>
+                        </div>
+                        <div form-page-sidebar>
+                          <p>Resumen lateral o ayuda contextual del paso actual.</p>
+                          <ul class="list-reset list-stack summary-list">
+                            @for (item of summaryItems; track item) {
+                              <li>{{ item }}</li>
+                            }
+                          </ul>
+                        </div>
+                      </app-form-page-layout>
+                    }
+                  }
+                </div>
+              </div>
+            </article>
+          </div>
+        }
+      </article>
+    }
+  </section>
+</section>

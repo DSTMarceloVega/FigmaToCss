@@ -1,0 +1,36 @@
+<div class="shell">
+  <aside class="shell__rail">
+    <a class="brand" routerLink="/">
+      <span class="brand__kicker">Angular 21</span>
+      <strong>Figma to CSS refactor kit</strong>
+    </a>
+
+    <p class="rail-copy">
+      Referencia para convertir un diseno de Figma en tokens, layouts y paginas Angular listas
+      para refactorizar vistas existentes o crear nuevas.
+    </p>
+
+    <nav class="nav">
+      @for (item of navItems; track item.route) {
+        <a
+          class="nav__item"
+          [routerLink]="item.route"
+          routerLinkActive="nav__item--active"
+          [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+        >
+          <span class="nav__label">{{ item.label }}</span>
+          <span class="nav__helper">{{ item.helper }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="rail-note">
+      <span class="tag">Incluye</span>
+      <p>Guia, paginas de estilo y ejemplos comparativos con estructura reusable.</p>
+    </div>
+  </aside>
+
+  <main class="shell__content">
+    <router-outlet />
+  </main>
+</div>

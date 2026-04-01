@@ -1,0 +1,110 @@
+<section class="page-stack">
+  <header class="page-block">
+    <div class="eyebrow">Pagina ejemplo 01</div>
+    <div class="section-heading">
+      <h1>Refactorizacion de una pagina marketing con base Figma</h1>
+      <p>
+        El objetivo no es solo cambiar colores: se normaliza la pagina para que cualquier nueva
+        iteracion de Figma se aplique desde tokens y componentes, no desde CSS local repetido.
+      </p>
+    </div>
+  </header>
+
+  <section class="page-block">
+    <div class="section-heading">
+      <span class="eyebrow">Problemas del estado original</span>
+      <h2>La pagina funciona, pero no escala</h2>
+    </div>
+
+    <ul class="list-reset list-stack">
+      @for (issue of issues; track issue) {
+        <li class="issue-item">{{ issue }}</li>
+      }
+    </ul>
+  </section>
+
+  <section class="compare-grid">
+    <article class="page-block compare-card">
+      <div class="compare-header">
+        <span class="tag">Configuracion original</span>
+        <h2>Version previa</h2>
+      </div>
+
+      <div class="marketing-original">
+        <section class="marketing-original__hero">
+          <span class="marketing-original__pill">creative stack</span>
+          <h3>Scale design without chaos</h3>
+          <p>
+            Landing creada como pagina unica, con reglas propias para cada bloque y poca
+            reutilizacion.
+          </p>
+          <div class="marketing-original__actions">
+            <a>Book workshop</a>
+            <a>See portfolio</a>
+          </div>
+        </section>
+
+        <section class="marketing-original__features">
+          <article>
+            <strong>Fast launch</strong>
+            <p>Spacing y colores definidos solo para este modulo.</p>
+          </article>
+          <article>
+            <strong>Flexible team</strong>
+            <p>Cards con radios distintos a otras paginas.</p>
+          </article>
+          <article>
+            <strong>Design QA</strong>
+            <p>Los CTA cambian de forma y tono en cada seccion.</p>
+          </article>
+        </section>
+      </div>
+
+      <pre class="snippet"><code>{{ originalSnippet }}</code></pre>
+    </article>
+
+    <article class="page-block compare-card">
+      <div class="compare-header">
+        <span class="tag">Refactorizacion</span>
+        <h2>Version con paginas de estilo</h2>
+      </div>
+
+      <div class="marketing-refined">
+        <section class="marketing-refined__hero">
+          <div class="section-heading">
+            <span class="eyebrow">Launch layer</span>
+            <h3>Scale design without chaos</h3>
+            <p>
+              La portada usa foundations comunes: panel, heading, CTA y spacing del sistema.
+            </p>
+          </div>
+
+          <div class="action-row">
+            <a class="btn-primary">Book workshop</a>
+            <a class="btn-secondary">View style pages</a>
+          </div>
+        </section>
+
+        <section class="marketing-refined__features">
+          <article class="info-card">
+            <span class="tag">Card</span>
+            <h4>Fast launch</h4>
+            <p>Mismo patron reusable para cualquier bloque de beneficios.</p>
+          </article>
+          <article class="info-card">
+            <span class="tag">Card</span>
+            <h4>Flexible team</h4>
+            <p>Los radios, colores y sombras salen de tokens globales.</p>
+          </article>
+          <article class="info-card">
+            <span class="tag">Card</span>
+            <h4>Design QA</h4>
+            <p>El CTA hereda su estado desde el sistema y no desde la pagina.</p>
+          </article>
+        </section>
+      </div>
+
+      <pre class="snippet"><code>{{ refactorSnippet }}</code></pre>
+    </article>
+  </section>
+</section>

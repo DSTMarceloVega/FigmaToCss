@@ -1,0 +1,136 @@
+<section class="page-stack">
+  <header class="page-block">
+    <div class="eyebrow">Pagina ejemplo 02</div>
+    <div class="section-heading">
+      <h1>Refactorizacion de un dashboard operativo</h1>
+      <p>
+        El dashboard suele ser la pantalla donde mas rapido se degrada la consistencia. Aqui se
+        muestra como un layout con metricas, filtros y tabla puede absorber el sistema de estilos
+        sin perder claridad funcional.
+      </p>
+    </div>
+  </header>
+
+  <section class="compare-grid">
+    <article class="page-block compare-card">
+      <div class="compare-header">
+        <span class="tag">Configuracion original</span>
+        <h2>Version previa</h2>
+      </div>
+
+      <div class="dashboard-original">
+        <header class="dashboard-original__header">
+          <div>
+            <small>ops dashboard</small>
+            <h3>Service health and delivery pulse</h3>
+          </div>
+          <div class="dashboard-original__filters">
+            <span>Last 7 days</span>
+            <span>All squads</span>
+          </div>
+        </header>
+
+        <section class="dashboard-original__stats">
+          <article>
+            <strong>148</strong>
+            <span>Active clients</span>
+          </article>
+          <article>
+            <strong>92%</strong>
+            <span>NPS maintained</span>
+          </article>
+          <article>
+            <strong>6</strong>
+            <span>Escalations</span>
+          </article>
+        </section>
+
+        <section class="dashboard-original__table">
+          <div class="dashboard-original__row dashboard-original__row--head">
+            <span>Squad</span>
+            <span>Owner</span>
+            <span>Status</span>
+          </div>
+          <div class="dashboard-original__row">
+            <span>North star</span>
+            <span>Sofia</span>
+            <span>Stable</span>
+          </div>
+          <div class="dashboard-original__row">
+            <span>Field ops</span>
+            <span>Diego</span>
+            <span>Warning</span>
+          </div>
+        </section>
+      </div>
+
+      <pre class="snippet"><code>{{ originalSnippet }}</code></pre>
+    </article>
+
+    <article class="page-block compare-card">
+      <div class="compare-header">
+        <span class="tag">Refactorizacion</span>
+        <h2>Version con sistema reusable</h2>
+      </div>
+
+      <div class="dashboard-refined">
+        <header class="dashboard-refined__header">
+          <div class="section-heading">
+            <span class="eyebrow">Ops overview</span>
+            <h3>Service health and delivery pulse</h3>
+            <p>Cabecera, filtros y metricas alineados con foundations de Figma.</p>
+          </div>
+
+          <div class="chip-row">
+            <span class="chip">Last 7 days</span>
+            <span class="chip">All squads</span>
+          </div>
+        </header>
+
+        <section class="three-column">
+          <article class="info-card stat-card">
+            <span class="tag">Metric card</span>
+            <strong>148</strong>
+            <p>Active clients</p>
+          </article>
+          <article class="info-card stat-card">
+            <span class="tag">Metric card</span>
+            <strong>92%</strong>
+            <p>NPS maintained</p>
+          </article>
+          <article class="info-card stat-card">
+            <span class="tag">Metric card</span>
+            <strong>6</strong>
+            <p>Escalations</p>
+          </article>
+        </section>
+
+        <section class="dashboard-refined__table">
+          <div class="dashboard-refined__row dashboard-refined__row--head">
+            <span>Squad</span>
+            <span>Owner</span>
+            <span>Status</span>
+          </div>
+          <div class="dashboard-refined__row">
+            <span>North star</span>
+            <span>Sofia</span>
+            <span class="state state--good">Stable</span>
+          </div>
+          <div class="dashboard-refined__row">
+            <span>Field ops</span>
+            <span>Diego</span>
+            <span class="state state--warn">Warning</span>
+          </div>
+        </section>
+      </div>
+
+      <ul class="list-reset list-stack">
+        @for (gain of gains; track gain) {
+          <li class="gain-item">{{ gain }}</li>
+        }
+      </ul>
+
+      <pre class="snippet"><code>{{ refactorSnippet }}</code></pre>
+    </article>
+  </section>
+</section>

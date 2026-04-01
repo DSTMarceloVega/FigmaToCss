@@ -1,0 +1,82 @@
+.form-field {
+  display: block;
+}
+
+.form-field__shell {
+  display: grid;
+  gap: 0.55rem;
+  padding: var(--figma-space-4);
+  border-radius: var(--figma-radius-lg);
+  border: 1px solid rgba(29, 27, 25, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.form-field--wide {
+  grid-column: 1 / -1;
+}
+
+.form-field__label {
+  font-weight: 700;
+}
+
+.form-field [form-field-control] {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--figma-radius-md);
+  border: 1px solid rgba(29, 27, 25, 0.12);
+  background: #fffdfa;
+  color: var(--figma-color-ink);
+  font: inherit;
+}
+
+.form-field [form-field-control]:focus {
+  outline: 2px solid rgba(11, 110, 105, 0.18);
+  outline-offset: 2px;
+}
+
+.form-field textarea[form-field-control] {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.form-field__hint {
+  color: var(--figma-color-muted);
+  font-size: 0.84rem;
+}
+
+.form-field--good .form-field__shell {
+  border-color: rgba(47, 122, 65, 0.22);
+}
+
+.form-field--good [form-field-control] {
+  border-color: rgba(47, 122, 65, 0.25);
+}
+
+.form-field--good .form-field__hint {
+  color: var(--figma-color-success);
+}
+
+.form-field--error .form-field__shell {
+  border-color: rgba(163, 67, 67, 0.24);
+  background: rgba(255, 244, 244, 0.9);
+}
+
+.form-field--error [form-field-control] {
+  border-color: rgba(163, 67, 67, 0.3);
+}
+
+.form-field--error .form-field__hint {
+  color: var(--figma-color-danger);
+}
+
+@media (max-width: 720px) {
+  .form-field__shell {
+    padding: var(--figma-space-3);
+  }
+
+  .form-field [form-field-control] {
+    min-height: 2.85rem;
+    padding: 0.75rem 0.85rem;
+  }
+}

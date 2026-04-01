@@ -1,0 +1,169 @@
+<section class="page-stack">
+  <header class="page-block">
+    <div class="eyebrow">Pagina ejemplo 03</div>
+    <div class="section-heading">
+      <h1>Refactorizacion de una pagina enfocada en formularios</h1>
+      <p>
+        Este ejemplo muestra como pasar de un formulario armado con reglas locales a una estructura
+        de captura basada en tokens, estados semanticos, grillas reusables, layout con resumen y
+        validaciones reales sobre Reactive Forms.
+      </p>
+    </div>
+  </header>
+
+  <section class="page-block">
+    <div class="section-heading">
+      <span class="eyebrow">Problemas tipicos</span>
+      <h2>Lo que suele romper consistencia en formularios</h2>
+    </div>
+
+    <ul class="list-reset list-stack">
+      @for (item of painPoints; track item) {
+        <li class="issue-item">{{ item }}</li>
+      }
+    </ul>
+  </section>
+
+  <section class="compare-grid">
+    <article class="page-block compare-card">
+      <div class="compare-header">
+        <span class="tag">Configuracion original</span>
+        <h2>Version previa</h2>
+      </div>
+
+      <div class="form-original">
+        <section class="form-original__panel">
+          <div class="form-original__heading">
+            <small>new client</small>
+            <h3>Create account for advisory access</h3>
+            <p>Formulario construido especificamente para esta pantalla.</p>
+          </div>
+
+          <div class="form-original__grid">
+            <label class="form-original__field">
+              <span>Name</span>
+              <input type="text" value="Maria Vega" />
+            </label>
+
+            <label class="form-original__field">
+              <span>Company</span>
+              <input type="text" value="Northwind Labs" />
+            </label>
+
+            <label class="form-original__field form-original__field--wide">
+              <span>Email</span>
+              <input type="email" value="maria@northwind.io" />
+            </label>
+
+            <label class="form-original__field form-original__field--error">
+              <span>Plan</span>
+              <select>
+                <option>Enterprise</option>
+              </select>
+              <small>Este estado de error solo existe aqui.</small>
+            </label>
+
+            <label class="form-original__field">
+              <span>Seats</span>
+              <input type="number" value="24" />
+            </label>
+          </div>
+
+          <div class="form-original__actions">
+            <button type="button">Create account</button>
+            <button type="button" class="ghost">Save draft</button>
+          </div>
+        </section>
+      </div>
+
+      <pre class="snippet"><code>{{ originalSnippet }}</code></pre>
+    </article>
+
+    <article class="page-block compare-card">
+      <div class="compare-header">
+        <span class="tag">Refactorizacion</span>
+        <h2>Version con Reactive Forms</h2>
+      </div>
+
+      <form class="form-demo" [formGroup]="accountForm" (ngSubmit)="submitDemo()" novalidate>
+        <app-form-page-layout
+          eyebrow="Client onboarding"
+          title="Create account for advisory access"
+          description="El flujo usa layout multipaso, componentes standalone y mensajes automaticos desde FormControl."
+          [currentStep]="2"
+          [totalSteps]="4"
+          summaryTitle="Resumen"
+        >
+          <div form-page-main>
+            <app-form-section
+              eyebrow="Company profile"
+              title="Primary account information"
+              description="Campos, ayudas y estados alineados con las paginas de estilo."
+              appearance="highlighted"
+            >
+              <app-form-grid>
+                <app-form-field label="Name" hint="Dato validado correctamente.">
+                  <input form-field-control formControlName="name" type="text" />
+                </app-form-field>
+
+                <app-form-field label="Company" hint="Usa spacing y borde del sistema.">
+                  <input form-field-control formControlName="company" type="text" />
+                </app-form-field>
+
+                <app-form-field label="Email" hint="Campo ancho basado en la misma grilla reusable." wide>
+                  <input form-field-control formControlName="email" type="email" />
+                </app-form-field>
+
+                <app-form-field
+                  label="Plan"
+                  [errorMessages]="{ required: 'Selecciona un plan para continuar.' }"
+                >
+                  <select form-field-control formControlName="plan">
+                    <option value="">Select a plan</option>
+                    <option value="starter">Starter</option>
+                    <option value="growth">Growth</option>
+                    <option value="enterprise">Enterprise</option>
+                  </select>
+                </app-form-field>
+
+                <app-form-field label="Seats" hint="Define la capacidad inicial.">
+                  <input form-field-control formControlName="seats" type="number" />
+                </app-form-field>
+
+                <app-form-field label="Notes" hint="Maximo 280 caracteres." wide>
+                  <textarea form-field-control formControlName="notes"></textarea>
+                </app-form-field>
+              </app-form-grid>
+
+              <app-form-actions>
+                <button type="submit" form-action-primary>Create account</button>
+                <button type="button" form-action-secondary>Save draft</button>
+              </app-form-actions>
+            </app-form-section>
+          </div>
+
+          <div form-page-sidebar>
+            <p>Este espacio puede contener resumen, checklist, ayuda contextual o estados del paso.</p>
+            <ul class="list-reset list-stack summary-list">
+              @for (item of summaryItems; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+            <div class="chip-row">
+              <span class="chip">{{ validationState }}</span>
+              <span class="chip">{{ accountForm.touched ? 'Touched controls' : 'Pending review' }}</span>
+            </div>
+          </div>
+        </app-form-page-layout>
+      </form>
+
+      <ul class="list-reset list-stack">
+        @for (item of refactorBenefits; track item) {
+          <li class="gain-item">{{ item }}</li>
+        }
+      </ul>
+
+      <pre class="snippet"><code>{{ refactorSnippet }}</code></pre>
+    </article>
+  </section>
+</section>

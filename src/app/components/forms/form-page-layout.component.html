@@ -1,0 +1,35 @@
+<section class="form-page-layout">
+  <header class="form-page-layout__header">
+    <div class="section-heading">
+      @if (eyebrow()) {
+        <span class="eyebrow">{{ eyebrow() }}</span>
+      }
+      <h3>{{ title() }}</h3>
+      @if (description()) {
+        <p>{{ description() }}</p>
+      }
+    </div>
+
+    @if (currentStep() !== null && totalSteps() !== null) {
+      <div class="form-page-layout__stepper" aria-label="Paso actual">
+        <span class="form-page-layout__step-label">Paso {{ currentStep() }} de {{ totalSteps() }}</span>
+        <div class="form-page-layout__track">
+          <span class="form-page-layout__fill" [style.width.%]="(currentStep()! / totalSteps()!) * 100"></span>
+        </div>
+      </div>
+    }
+  </header>
+
+  <div class="form-page-layout__body">
+    <main class="form-page-layout__main">
+      <ng-content select="[form-page-main]" />
+    </main>
+
+    <aside class="form-page-layout__aside">
+      <div class="form-page-layout__summary-card">
+        <span class="tag">{{ summaryTitle() }}</span>
+        <ng-content select="[form-page-sidebar]" />
+      </div>
+    </aside>
+  </div>
+</section>

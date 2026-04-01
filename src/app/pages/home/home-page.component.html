@@ -1,0 +1,74 @@
+<section class="page-stack">
+  <section class="hero page-block">
+    <div class="eyebrow">Entrega de referencia</div>
+    <div class="hero__content">
+      <div class="section-heading">
+        <h1>De Figma a una estructura estable de estilos y paginas Angular 21</h1>
+        <p>
+          Esta aplicacion resume una forma de trabajo para convertir disenos en un sistema de
+          estilos reusable, refactorizar paginas ya construidas y acelerar nuevas vistas sin perder
+          consistencia.
+        </p>
+      </div>
+
+      <div class="action-row">
+        <a class="btn-primary" routerLink="/guia">Ver guia completa</a>
+        <a class="btn-secondary" routerLink="/sistema-estilos">Explorar paginas de estilo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="three-column">
+    @for (item of focusAreas; track item.title) {
+      <article class="info-card">
+        <span class="tag">Ruta</span>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.body }}</p>
+        <a class="btn-secondary" [routerLink]="item.route">Abrir seccion</a>
+      </article>
+    }
+  </section>
+
+  <section class="two-column">
+    <article class="page-block">
+      <div class="section-heading">
+        <span class="eyebrow">Pipeline</span>
+        <h2>Secuencia recomendada</h2>
+        <p>El objetivo es pasar del diseno visual a reglas mantenibles antes de tocar las paginas.</p>
+      </div>
+
+      <ol class="list-stack">
+        @for (step of workflow; track step) {
+          <li class="flow-step">{{ step }}</li>
+        }
+      </ol>
+    </article>
+
+    <article class="page-block">
+      <div class="section-heading">
+        <span class="eyebrow">Entregables</span>
+        <h2>Que queda listo al final</h2>
+        <p>Los entregables estan pensados para servir tanto a paginas existentes como a nuevas.</p>
+      </div>
+
+      <ul class="list-stack list-reset">
+        @for (item of deliverables; track item) {
+          <li class="deliverable">{{ item }}</li>
+        }
+      </ul>
+    </article>
+  </section>
+
+  <section class="page-block">
+    <div class="section-heading">
+      <span class="eyebrow">Estructura objetivo</span>
+      <h2>Separar foundations, layouts y paginas reduce deuda tecnica</h2>
+      <p>
+        El arbol siguiente es pequeno a proposito: sirve como base para escalar sin que cada pagina
+        vuelva a definir tipografia, colores o espaciado.
+      </p>
+    </div>
+
+    <pre class="snippet"><code>{{ folderTree }}</code></pre>
+  </section>
+</section>

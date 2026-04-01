@@ -1,0 +1,44 @@
+.form-section-host {
+  display: block;
+}
+
+.form-section {
+  display: grid;
+  gap: var(--figma-space-5);
+  padding: var(--figma-space-6);
+  border-radius: var(--figma-radius-xl);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(240, 226, 211, 0.86));
+  border: 1px solid rgba(29, 27, 25, 0.08);
+  box-shadow: var(--figma-shadow-soft);
+}
+
+.form-section-host--highlighted .form-section {
+  background:
+    radial-gradient(circle at top right, rgba(255, 217, 160, 0.58), transparent 35%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(240, 226, 211, 0.9));
+  box-shadow: var(--figma-shadow-card);
+}
+
+.form-section__header,
+.form-section__body {
+  display: grid;
+  gap: var(--figma-space-4);
+}
+
+.form-section .section-heading h3 {
+  font-size: var(--figma-step-3);
+}
+
+@media (max-width: 960px) {
+  .form-section {
+    padding: var(--figma-space-5);
+  }
+}
+
+@media (max-width: 720px) {
+  .form-section {
+    gap: var(--figma-space-4);
+    padding: var(--figma-space-4);
+    border-radius: var(--figma-radius-lg);
+  }
+}
